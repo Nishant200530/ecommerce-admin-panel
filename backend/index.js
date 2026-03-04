@@ -30,7 +30,6 @@ db.connect((err) => {
   }
 });
 
-
 /* =============================
    Multer Configuration
 ============================= */
@@ -48,7 +47,6 @@ const upload = multer({ storage: storage });
 
 app.use("/uploads", express.static("uploads"));
 
-
 /* =============================
    Test Route
 ============================= */
@@ -57,13 +55,9 @@ app.get("/", (req, res) => {
   res.send("Ecommerce Backend Running 🚀");
 });
 
-
 /* =====================================================
    CATEGORY APIs
 ===================================================== */
-
-
-/* GET ALL CATEGORIES (WITH PRODUCT COUNT) */
 
 app.get("/api/categories", (req, res) => {
 
@@ -92,9 +86,6 @@ app.get("/api/categories", (req, res) => {
   });
 
 });
-
-
-/* CREATE CATEGORY */
 
 app.post("/api/categories", (req, res) => {
 
@@ -128,9 +119,6 @@ app.post("/api/categories", (req, res) => {
   });
 
 });
-
-
-/* UPDATE CATEGORY */
 
 app.put("/api/categories/:id", (req, res) => {
 
@@ -167,9 +155,6 @@ app.put("/api/categories/:id", (req, res) => {
 
 });
 
-
-/* SOFT DELETE CATEGORY */
-
 app.delete("/api/categories/:id", (req, res) => {
 
   const { id } = req.params;
@@ -180,7 +165,7 @@ app.delete("/api/categories/:id", (req, res) => {
   WHERE category_id = ?
   `;
 
-  db.query(query, [id], (err, result) => {
+  db.query(query, [id], (err) => {
 
     if (err) {
       return res.status(500).json({
@@ -196,13 +181,9 @@ app.delete("/api/categories/:id", (req, res) => {
 
 });
 
-
 /* =====================================================
    PRODUCT APIs
 ===================================================== */
-
-
-/* GET ALL PRODUCTS */
 
 app.get("/api/products", (req, res) => {
 
@@ -229,9 +210,6 @@ app.get("/api/products", (req, res) => {
   });
 
 });
-
-
-/* CREATE PRODUCT */
 
 app.post("/api/products", (req, res) => {
 
@@ -270,9 +248,6 @@ app.post("/api/products", (req, res) => {
 
 });
 
-
-/* UPDATE PRODUCT */
-
 app.put("/api/products/:id", (req, res) => {
 
   const { id } = req.params;
@@ -308,9 +283,6 @@ app.put("/api/products/:id", (req, res) => {
 
 });
 
-
-/* SOFT DELETE PRODUCT */
-
 app.delete("/api/products/:id", (req, res) => {
 
   const { id } = req.params;
@@ -337,13 +309,12 @@ app.delete("/api/products/:id", (req, res) => {
 
 });
 
-
 /* =============================
    Start Server
 ============================= */
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log("Server running on port " + PORT);
 });
